@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>線下通路 - Hannah</title>
+  <style>
+    :root{
+      --bg:#f7f4ef;--card:#fff;--text:#2f2a25;--muted:#7b7068;--line:#e7ddd2;
+      --accent:#b9855b;--soft:#f1dfcf;--green:#4f8a68;--red:#c46a5a;--yellow:#c79a3f;
+      --shadow:0 10px 30px rgba(72,50,30,.08);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+    .container{max-width:1380px;margin:auto;padding:28px 22px 70px}
+    header{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:16px}
+    h1{margin:0;font-size:32px;letter-spacing:.04em} h2{margin:0;font-size:21px} h3{margin:0 0 8px;font-size:16px}
+    p{margin:6px 0;color:var(--muted)}
+    .badge{background:var(--soft);color:#7a4d2d;padding:8px 14px;border-radius:999px;font-weight:800;white-space:nowrap}
+    .toolbar,.tabs{display:flex;gap:10px;flex-wrap:wrap}.toolbar{justify-content:flex-end;margin-bottom:12px}.tabs{margin:18px 0}
+    button{font-family:inherit;cursor:pointer}.btn,.tab-button{border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:800;white-space:nowrap}
+    .btn{border:0;background:var(--accent);color:white}.btn.secondary{background:var(--soft);color:#7a4d2d}.btn.danger{background:#f8e6e2;color:var(--red)}.btn.small{padding:6px 10px;font-size:12px;border-radius:999px}
+    .tab-button{background:#fffdfb;color:var(--muted)}.tab-button.active{background:var(--accent);color:white;border-color:var(--accent);box-shadow:var(--shadow)}
+    .page{display:none}.page.active{display:block}.note{background:#fffaf4;border:1px dashed #d4b18e;border-radius:18px;padding:12px 16px;color:#6f5847;margin-bottom:16px}
+    .grid{display:grid;gap:16px}.kpis{grid-template-columns:repeat(5,1fr);margin-bottom:18px}.two{grid-template-columns:1.08fr .92fr;align-items:start}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:18px}.section{margin-top:18px}
+    .section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.hint{font-size:13px;color:var(--muted)}
+    .kpi .label{color:var(--muted);font-size:14px;margin-bottom:6px}.kpi .value{font-size:26px;font-weight:900}.kpi .note{font-size:13px;color:var(--muted);margin-top:5px}
+    table{width:100%;border-collapse:collapse}th,td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}th{background:#fbf7f2;color:#6f5847;font-weight:900;white-space:nowrap}tr:last-child td{border-bottom:none}
+    input,select,textarea{width:100%;border:1px solid #e0d3c6;border-radius:10px;padding:7px 9px;background:#fffdfb;color:var(--text);font:inherit;min-width:82px}textarea{min-height:38px;resize:vertical}
+    input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(185,133,91,.15)}
+    .tag{display:inline-flex;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}.green{background:#e5f1ea;color:var(--green)}.red{background:#f8e6e2;color:var(--red)}.yellow{background:#fff2d2;color:var(--yellow)}.gray{background:#eee9e3;color:#6f665e}.brown{background:var(--soft);color:#7a4d2d}
+    .list{display:grid;gap:10px}.todo{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:10px;background:#fffdfb}.todo input[type="checkbox"]{width:auto;min-width:auto;margin-top:5px}.todo strong{display:block}.todo span{font-size:13px;color:var(--muted)}
+    .scroll-box{max-height:360px;overflow:auto;border:1px solid var(--line);border-radius:16px;background:#fffdfb}.scroll-box table{background:#fffdfb}.compact th,.compact td{padding:8px}
+    .positive{color:var(--green);font-weight:900}.negative{color:var(--red);font-weight:900}.footer{margin-top:24px;text-align:center;color:var(--muted);font-size:13px}
+    @media(max-width:1100px){.kpis,.two{grid-template-columns:1fr 1fr}}@media(max-width:760px){header{flex-direction:column}.kpis,.two{grid-template-columns:1fr}.container{padding:20px 12px 56px}h1{font-size:28px}table{display:block;overflow-x:auto;white-space:nowrap}.toolbar{justify-content:flex-start}.section-title{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>線下通路 - Hannah</h1>
+      <p>通路業績、毛利試算、業績達成率</p>
+    </div>
+    <div class="badge">2026 通路管理</div>
+  </header>
+
+  <div class="toolbar">
+    <button class="btn" id="saveBtn" type="button">儲存資料</button>
+    <button class="btn secondary" id="downloadBtn" type="button">另存 HTML</button>
+    <button class="btn danger" id="clearBtn" type="button">清除儲存</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-button active" data-page="channels" type="button">頁面一｜通路業績總覽</button>
+    <button class="tab-button" data-page="margin" type="button">頁面二｜毛利試算</button>
+    <button class="tab-button" data-page="target" type="button">頁面三｜業績達成率</button>
+  </div>
+
+  <div class="note">第一頁已壓短：上方看通路業績；下方左邊看 1–12 月活動排程，右邊看本月待辦。分類會依「狀態」自動變動。</div>
+
+  <main id="page-channels" class="page active">
+    <section class="grid kpis">
+      <div class="card kpi"><div class="label">本月總業績</div><div class="value" id="totalRevenue">$0</div><div class="note">所有通路加總</div></div>
+      <div class="card kpi"><div class="label">已上架業績</div><div class="value" id="listedRevenue">$0</div><div class="note">已上架通路加總</div></div>
+      <div class="card kpi"><div class="label">本月主力通路</div><div class="value" id="topChannel">-</div><div class="note">業績最高通路</div></div>
+      <div class="card kpi"><div class="label">通路數</div><div class="value" id="channelCount">0</div><div class="note">目前表內通路</div></div>
+      <div class="card kpi"><div class="label">待辦未完成</div><div class="value" id="todoCount">0</div><div class="note">本月追蹤事項</div></div>
+    </section>
+
+    <section class="section card">
+      <div class="section-title"><h2>每個通路業績總覽</h2><span class="hint">分類會跟著狀態自動更新；系列可填多個，例如：燕麥奶、超級榖食</span><button class="btn secondary" id="addChannelRowBtn" type="button">＋新增通路</button></div>
+      <div class="scroll-box" style="max-height:420px">
+        <table id="channelTable" class="compact">
+          <thead><tr><th>分類</th><th>通路</th><th>系列 / 品項</th><th>SKU</th><th>本月業績</th><th>占比</th><th>狀態</th><th>本月重點</th><th>備註</th><th>操作</th></tr></thead>
+          <tbody id="channelBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section grid two">
+      <div class="card">
+        <div class="section-title"><h2>活動排程總覽</h2><span class="hint">1–12月在表格內滑動，不拉長頁面</span></div>
+        <div class="scroll-box">
+          <table id="activityTable" class="compact">
+            <thead><tr><th>月份</th><th>通路</th><th>系列</th><th>活動名稱</th><th>是否試算</th><th>狀態</th></tr></thead>
+            <tbody id="activityBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-title"><h2>本月待辦事項</h2><span class="hint">放在活動旁邊，方便每天追</span></div>
+        <div class="list">
+          <label class="todo"><input type="checkbox" data-save="todo1"><div><strong>喜互惠：確認上架費多支是否可議</strong><span>降低一次性進場成本</span></div></label>
+          <label class="todo"><input type="checkbox" data-save="todo2"><div><strong>喜互惠：確認活動方案是否會虧損</strong><span>買一送一需特別注意成本與回本</span></div></label>
+          <label class="todo"><input type="checkbox" data-save="todo3"><div><strong>心樸 / 小美：寄信詢問實際負責採購</strong><span>確認燕麥奶或其他應用切入點</span></div></label>
+          <label class="todo"><input type="checkbox" data-save="todo4"><div><strong>通路業績：補上本月實績</strong><span>月底回報前更新占比</span></div></label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <main id="page-margin" class="page">
+    <section class="grid kpis">
+      <div class="card kpi"><div class="label">試算重點</div><div class="value">毛利</div><div class="note">看單包是否賺錢</div></div>
+      <div class="card kpi"><div class="label">高風險活動</div><div class="value">買一送一</div><div class="note">需先算回本包數</div></div>
+      <div class="card kpi"><div class="label">固定費用</div><div class="value">上架費</div><div class="note">影響回本天數</div></div>
+      <div class="card kpi"><div class="label">扣點</div><div class="value">毛利＋月扣</div><div class="note">確認是否重複扣</div></div>
+      <div class="card kpi"><div class="label">付款</div><div class="value">30-75天</div><div class="note">75天最常見，注意現金流</div></div>
+    </section>
+    <section class="section card">
+      <div class="section-title"><h2>毛利與活動試算明細</h2><span class="hint">每個通路、每個品項、每個活動都可以分開算</span><button class="btn secondary" id="addMarginRowBtn" type="button">＋新增一筆試算</button></div>
+      <div class="scroll-box" style="max-height:520px">
+        <table id="marginTable" class="compact">
+          <thead><tr><th>通路</th><th>品項 / 系列</th><th>活動</th><th>活動總價</th><th>包數</th><th>通路毛利%</th><th>經銷毛利%</th><th>月扣%</th><th>單包成本</th><th>固定費用</th><th>店數</th><th>單包售價</th><th>單包實拿</th><th>單包利潤</th><th>回本包數</th><th>每店需賣</th><th>判斷</th><th>操作</th></tr></thead>
+          <tbody id="marginBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <main id="page-target" class="page">
+    <section class="grid kpis">
+      <div class="card kpi"><div class="label">年度總目標</div><div class="value" id="annualTarget">$0</div><div class="note">超商＋量販</div></div>
+      <div class="card kpi"><div class="label">年度累計實績</div><div class="value" id="annualActual">$0</div><div class="note">每月實績加總</div></div>
+      <div class="card kpi"><div class="label">年度達成率</div><div class="value" id="annualRate">0%</div><div class="note">實績 ÷ 目標</div></div>
+      <div class="card kpi"><div class="label">目前差額</div><div class="value" id="annualGap">$0</div><div class="note">目標 - 實績</div></div>
+      <div class="card kpi"><div class="label">本月達成率</div><div class="value" id="currentMonthRate">0%</div><div class="note">依目前月份</div></div>
+    </section>
+    <section class="section card">
+      <div class="section-title"><h2>Q1–Q4 業績達成率｜業務2組：超商及量販</h2><span class="hint">填每月目標與實績，自動算達成率</span></div>
+      <div class="scroll-box" style="max-height:520px">
+        <table id="targetTable" class="compact">
+          <thead><tr><th>季度</th><th>月份</th><th>超商目標</th><th>超商實績</th><th>超商達成率</th><th>量販目標</th><th>量販實績</th><th>量販達成率</th><th>月總目標</th><th>月總實績</th><th>月總達成率</th><th>備註</th></tr></thead>
+          <tbody id="targetBody"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="section card">
+      <div class="section-title"><h2>季度達成率</h2><span class="hint">自動彙總 Q1–Q4</span></div>
+      <table id="quarterTable" class="compact">
+        <thead><tr><th>季度</th><th>目標</th><th>實績</th><th>達成率</th><th>差額</th><th>狀態</th></tr></thead>
+        <tbody>
+          <tr data-q="Q1"><td>Q1</td><td class="q-goal">$0</td><td class="q-actual">$0</td><td class="q-rate">0%</td><td class="q-gap">$0</td><td class="q-status"><span class="tag gray">待填</span></td></tr>
+          <tr data-q="Q2"><td>Q2</td><td class="q-goal">$0</td><td class="q-actual">$0</td><td class="q-rate">0%</td><td class="q-gap">$0</td><td class="q-status"><span class="tag gray">待填</span></td></tr>
+          <tr data-q="Q3"><td>Q3</td><td class="q-goal">$0</td><td class="q-actual">$0</td><td class="q-rate">0%</td><td class="q-gap">$0</td><td class="q-status"><span class="tag gray">待填</span></td></tr>
+          <tr data-q="Q4"><td>Q4</td><td class="q-goal">$0</td><td class="q-actual">$0</td><td class="q-rate">0%</td><td class="q-gap">$0</td><td class="q-status"><span class="tag gray">待填</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <div class="footer">Hannah Offline Channel Dashboard｜三頁版</div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  const KEY='hannah_dashboard_clean_v3';
+  const series=['超級榖食','纖女系列','裸食系列','纖食系列','纖脆片刻','燕麥奶','燕麥米','大燕麥片','其他'];
+  const statuses=['已上架','洽談中','待開發','暫停'];
+  const channels=['新光三越好好集','味盟-HOLA','Citysuper','三石-全家','蜜田創新-UberEats','蜜田創新-天素地蔬','蜜田國際-寶雅','蜜田國際-康是美','大買家-北屯店','大買家-國光店','心樸市集','丁丁藥局','Mia C’bon','喜互惠','美聯社','新東陽','大匠-家樂福','建奎-全家','其他'];
+  const channelRows=[
+    ['新光三越好好集','超級榖食','已上架'],['味盟-HOLA','燕麥奶','已上架'],['Citysuper','燕麥奶','已上架'],['三石-全家','燕麥奶','已上架'],['蜜田創新-UberEats','超級榖食','已上架'],['蜜田創新-天素地蔬','超級榖食','已上架'],['蜜田國際-寶雅','纖女系列','已上架'],['蜜田國際-康是美','纖女系列','已上架'],['大買家-北屯店','超級榖食','已上架'],['大買家-國光店','超級榖食','已上架'],['心樸市集','燕麥奶','已上架'],['丁丁藥局','纖女系列','已上架'],['新東陽','超級榖食','已上架'],['大匠-家樂福','超級榖食','暫停','已暫停合作'],['建奎-全家','超級榖食','暫停','已暫停合作'],['Mia C’bon','超級榖食','洽談中'],['喜互惠','超級榖食','洽談中'],['美聯社','超級榖食','洽談中'],['其他','其他','待開發']
+  ];
+  const marginRows=[['喜互惠','超級榖食','正常販售',159,1,15,15,6,74,23600,19],['喜互惠','超級榖食','219買一送一',219,2,12,15,6,74,23600,19],['喜互惠','','',0,1,0,0,0,0,0,1]];
+  const activityDefaults={4:['','超級榖食','通路洽談','需要','規劃中'],5:['','燕麥奶','咖啡展籌備','需要','規劃中'],6:['','超級榖食','年中慶前置','需要','規劃中'],7:['','超級榖食','年中慶追蹤','需要','進行中'],8:['','超級榖食','中元檔期','需要','規劃中'],9:['','超級榖食','周年慶前置','需要','規劃中'],10:['','超級榖食','周年慶活動','需要','規劃中'],11:['','超級榖食','周年慶成效追蹤','需要','規劃中'],12:['','超級榖食','年度回顧','不用','規劃中']};
+  function esc(v){return String(v??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+  function opts(arr,sel){return arr.map(o=>`<option${o===sel?' selected':''}>${esc(o)}</option>`).join('')}
+  function money(v){return '$'+Math.round(Number(v||0)).toLocaleString('zh-TW')}
+  function pct(v){return Number.isFinite(v)?v.toFixed(1).replace('.0','')+'%':'0%'}
+  function statusTag(status){const cls=status==='已上架'?'green':status==='洽談中'?'yellow':status==='暫停'?'red':'gray';return `<span class="tag ${cls}">${esc(status)}</span>`}
+  window.showPage=function(page,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tab-button').forEach(b=>b.classList.remove('active'));document.getElementById('page-'+page).classList.add('active');btn.classList.add('active')}
+  function channelRowHtml(r,i){return `<tr><td class="auto-group">${statusTag(r[2]||'待開發')}</td><td><input data-save="c${i}_name" value="${esc(r[0]||'')}"></td><td><input data-save="c${i}_series" value="${esc(r[1]||'')}"></td><td><input data-save="c${i}_sku" type="number" value="0"></td><td><input class="revenue" data-save="c${i}_rev" type="number" value="0"></td><td class="share">0%</td><td><select class="status" data-save="c${i}_status">${opts(statuses,r[2]||'待開發')}</select></td><td><textarea data-save="c${i}_focus"></textarea></td><td><textarea data-save="c${i}_note">${esc(r[3]||'')}</textarea></td><td><button class="btn danger small delete-channel-row" type="button">刪除</button></td></tr>`}
+  function buildChannels(){const b=document.getElementById('channelBody');if(!b||b.children.length)return;b.innerHTML=channelRows.map((r,i)=>channelRowHtml(r,i)).join('')}
+  function bindChannelRow(row){row.querySelectorAll('input,select,textarea').forEach(el=>{el.addEventListener('input',calcAll);el.addEventListener('change',calcAll)});const del=row.querySelector('.delete-channel-row');if(del){del.onclick=(event)=>{event.preventDefault();event.stopPropagation();row.remove();reindexChannelRows();calcAll()}}}
+  function reindexChannelRows(){document.querySelectorAll('#channelBody tr').forEach((row,i)=>{const keys=['name','series','sku','rev','status','focus','note'];row.querySelectorAll('[data-save]').forEach((el,idx)=>{if(keys[idx])el.dataset.save=`c${i}_${keys[idx]}`})})}
+  function addChannelRow(defaults){const b=document.getElementById('channelBody');if(!b)return;const i=b.children.length;const row=defaults||['','', '待開發',''];b.insertAdjacentHTML('beforeend',channelRowHtml(row,i));bindChannelRow(b.lastElementChild);calcAll()}
+  function buildActivities(){const b=document.getElementById('activityBody');if(!b||b.children.length)return;let html='';for(let m=1;m<=12;m++){const d=activityDefaults[m]||['','','','需要','規劃中'];html+=`<tr><td>${m}月</td><td><input data-save="a${m}_channel" value="${esc(d[0])}"></td><td><select data-save="a${m}_series">${opts(series,d[1])}</select></td><td><input data-save="a${m}_name" value="${esc(d[2])}"></td><td><select data-save="a${m}_calc">${opts(['需要','不用'],d[3])}</select></td><td><select data-save="a${m}_status">${opts(['規劃中','進行中','完成'],d[4])}</select></td></tr>`}b.innerHTML=html}
+  function marginRowHtml(r,i){return `<tr><td><select data-save="m${i}_channel">${opts(channels,r[0]||'喜互惠')}</select></td><td><input data-save="m${i}_product" value="${esc(r[1]||'')}"></td><td><input data-save="m${i}_activity" value="${esc(r[2]||'')}"></td><td><input class="m-price" data-save="m${i}_price" type="number" value="${r[3]||0}"></td><td><input class="m-packs" data-save="m${i}_packs" type="number" value="${r[4]||1}"></td><td><input class="m-channel" data-save="m${i}_ch" type="number" value="${r[5]||0}"></td><td><input class="m-dist" data-save="m${i}_dist" type="number" value="${r[6]||0}"></td><td><input class="m-monthly" data-save="m${i}_monthly" type="number" value="${r[7]||0}"></td><td><input class="m-cost" data-save="m${i}_cost" type="number" value="${r[8]||0}"></td><td><input class="m-fixed" data-save="m${i}_fixed" type="number" value="${r[9]||0}"></td><td><input class="m-stores" data-save="m${i}_stores" type="number" value="${r[10]||1}"></td><td class="m-unit">$0</td><td class="m-net">$0</td><td class="m-profit">$0</td><td class="m-breakeven">0</td><td class="m-per-store">0</td><td class="m-advice"><span class="tag gray">待算</span></td><td><button class="btn danger small delete-margin-row" type="button">刪除</button></td></tr>`}
+  function buildMargins(){const b=document.getElementById('marginBody');if(!b||b.children.length)return;b.innerHTML=marginRows.map((r,i)=>marginRowHtml(r,i)).join('')}
+  function bindMarginRow(row){row.querySelectorAll('input,select,textarea').forEach(el=>{el.addEventListener('input',calcAll);el.addEventListener('change',calcAll)});const del=row.querySelector('.delete-margin-row');if(del){del.onclick=(event)=>{event.preventDefault();event.stopPropagation();row.remove();reindexMarginRows();calcAll()}}}
+  function reindexMarginRows(){document.querySelectorAll('#marginBody tr').forEach((row,i)=>{const keys=['channel','product','activity','price','packs','ch','dist','monthly','cost','fixed','stores'];row.querySelectorAll('[data-save]').forEach((el,idx)=>{if(keys[idx])el.dataset.save=`m${i}_${keys[idx]}`})})}
+  function addMarginRow(defaults){const b=document.getElementById('marginBody');if(!b)return;const i=b.children.length;const row=defaults||['喜互惠','','',0,1,0,0,0,0,0,1];b.insertAdjacentHTML('beforeend',marginRowHtml(row,i));bindMarginRow(b.lastElementChild);calcAll()}
+  function buildTargets(){const b=document.getElementById('targetBody');if(!b||b.children.length)return;const q={1:'Q1',2:'Q1',3:'Q1',4:'Q2',5:'Q2',6:'Q2',7:'Q3',8:'Q3',9:'Q3',10:'Q4',11:'Q4',12:'Q4'};let html='';for(let m=1;m<=12;m++){html+=`<tr data-quarter="${q[m]}" data-month="${m}"><td>${q[m]}</td><td>${m}月</td><td><input class="target-conv" data-save="t${m}_cg" type="number" value="0"></td><td><input class="actual-conv" data-save="t${m}_ca" type="number" value="0"></td><td class="rate-conv">0%</td><td><input class="target-mass" data-save="t${m}_mg" type="number" value="0"></td><td><input class="actual-mass" data-save="t${m}_ma" type="number" value="0"></td><td class="rate-mass">0%</td><td class="month-goal">$0</td><td class="month-actual">$0</td><td class="month-rate">0%</td><td><textarea data-save="t${m}_note"></textarea></td></tr>`}b.innerHTML=html}
+  function calcChannels(){const rows=document.querySelectorAll('#channelTable tbody tr');let total=0,listed=0,top='-',topVal=-1;rows.forEach(r=>{const rev=Number(r.querySelector('.revenue')?.value||0);const name=r.querySelector('td:nth-child(2) input')?.value||'-';const st=r.querySelector('.status')?.value||'';const group=r.querySelector('.auto-group');if(group)group.innerHTML=statusTag(st);total+=rev;if(st==='已上架')listed+=rev;if(rev>topVal&&rev>0){topVal=rev;top=name}});rows.forEach(r=>{const rev=Number(r.querySelector('.revenue')?.value||0);r.querySelector('.share').textContent=total>0?pct(rev/total*100):'0%'});document.getElementById('totalRevenue').textContent=money(total);document.getElementById('listedRevenue').textContent=money(listed);document.getElementById('topChannel').textContent=top;document.getElementById('channelCount').textContent=rows.length;let undone=0;document.querySelectorAll('.todo input[type="checkbox"]').forEach(t=>{if(!t.checked)undone++});document.getElementById('todoCount').textContent=undone}
+  function calcMargins(){document.querySelectorAll('#marginTable tbody tr').forEach(r=>{const price=Number(r.querySelector('.m-price')?.value||0),packs=Number(r.querySelector('.m-packs')?.value||1),ch=Number(r.querySelector('.m-channel')?.value||0)/100,dist=Number(r.querySelector('.m-dist')?.value||0)/100,mo=Number(r.querySelector('.m-monthly')?.value||0)/100,cost=Number(r.querySelector('.m-cost')?.value||0),fixed=Number(r.querySelector('.m-fixed')?.value||0),stores=Number(r.querySelector('.m-stores')?.value||1);const unit=packs>0?price/packs:0,net=unit*(1-ch-dist)*(1-mo),profit=net-cost;r.querySelector('.m-unit').textContent=money(unit);r.querySelector('.m-net').textContent=money(net);const pc=r.querySelector('.m-profit');pc.textContent=money(profit);pc.className='m-profit '+(profit>=0?'positive':'negative');r.querySelector('.m-breakeven').textContent=profit>0?Math.ceil(fixed/profit):'無法回本';r.querySelector('.m-per-store').textContent=profit>0?Math.ceil((fixed/profit)/stores):'無法回本';const a=r.querySelector('.m-advice');if(profit<=0)a.innerHTML='<span class="tag red">不建議</span>';else if(profit<5)a.innerHTML='<span class="tag yellow">利潤薄</span>';else a.innerHTML='<span class="tag green">可評估</span>'})}
+  function calcTargets(){const rows=document.querySelectorAll('#targetTable tbody tr');let ag=0,aa=0,cmr=0;const qs={Q1:{g:0,a:0},Q2:{g:0,a:0},Q3:{g:0,a:0},Q4:{g:0,a:0}},now=new Date().getMonth()+1;rows.forEach(r=>{const cg=Number(r.querySelector('.target-conv')?.value||0),ca=Number(r.querySelector('.actual-conv')?.value||0),mg=Number(r.querySelector('.target-mass')?.value||0),ma=Number(r.querySelector('.actual-mass')?.value||0);const g=cg+mg,a=ca+ma,q=r.dataset.quarter,m=Number(r.dataset.month);ag+=g;aa+=a;if(qs[q]){qs[q].g+=g;qs[q].a+=a}r.querySelector('.rate-conv').textContent=cg>0?pct(ca/cg*100):'0%';r.querySelector('.rate-mass').textContent=mg>0?pct(ma/mg*100):'0%';r.querySelector('.month-goal').textContent=money(g);r.querySelector('.month-actual').textContent=money(a);r.querySelector('.month-rate').textContent=g>0?pct(a/g*100):'0%';if(m===now&&g>0)cmr=a/g*100});document.getElementById('annualTarget').textContent=money(ag);document.getElementById('annualActual').textContent=money(aa);document.getElementById('annualRate').textContent=ag>0?pct(aa/ag*100):'0%';document.getElementById('annualGap').textContent=money(ag-aa);document.getElementById('currentMonthRate').textContent=pct(cmr);Object.keys(qs).forEach(q=>{const r=document.querySelector(`#quarterTable tr[data-q='${q}']`);const g=qs[q].g,a=qs[q].a,rate=g>0?a/g*100:0;r.querySelector('.q-goal').textContent=money(g);r.querySelector('.q-actual').textContent=money(a);r.querySelector('.q-rate').textContent=pct(rate);r.querySelector('.q-gap').textContent=money(g-a);const s=r.querySelector('.q-status');if(g===0)s.innerHTML='<span class="tag gray">待填</span>';else if(rate>=100)s.innerHTML='<span class="tag green">達標</span>';else if(rate>=80)s.innerHTML='<span class="tag yellow">接近</span>';else s.innerHTML='<span class="tag red">落後</span>'})}
+  function calcAll(){calcChannels();calcMargins();calcTargets()}
+  function save(){const d={};document.querySelectorAll('[data-save]').forEach(el=>{d[el.dataset.save]=el.type==='checkbox'?el.checked:el.value});d.channelRowCount=document.querySelectorAll('#channelBody tr').length;d.marginRowCount=document.querySelectorAll('#marginBody tr').length;localStorage.setItem(KEY,JSON.stringify(d));calcAll();alert('已儲存到這台電腦的瀏覽器！')}
+  function load(){const raw=localStorage.getItem(KEY);if(!raw)return;const d=JSON.parse(raw);const savedChannelRows=Number(d.channelRowCount||channelRows.length);while(document.querySelectorAll('#channelBody tr').length<savedChannelRows){addChannelRow()}const savedMarginRows=Number(d.marginRowCount||marginRows.length);while(document.querySelectorAll('#marginBody tr').length<savedMarginRows){addMarginRow()}document.querySelectorAll('[data-save]').forEach(el=>{if(d[el.dataset.save]!==undefined){if(el.type==='checkbox')el.checked=d[el.dataset.save];else el.value=d[el.dataset.save]}})}
+  function clear(){if(confirm('確定要清除儲存資料嗎？')){localStorage.removeItem(KEY);location.reload()}}
+  function download(){const blob=new Blob([document.documentElement.outerHTML],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='線下通路-Hannah.html';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)}
+  function bind(){document.querySelectorAll('.tab-button').forEach(btn=>btn.addEventListener('click',()=>window.showPage(btn.dataset.page,btn)));document.getElementById('saveBtn').addEventListener('click',save);document.getElementById('downloadBtn').addEventListener('click',download);document.getElementById('clearBtn').addEventListener('click',clear);document.getElementById('addChannelRowBtn').addEventListener('click',()=>addChannelRow());document.getElementById('addMarginRowBtn').addEventListener('click',()=>addMarginRow());document.querySelectorAll('#channelBody tr').forEach(row=>bindChannelRow(row));document.querySelectorAll('#marginBody tr').forEach(row=>bindMarginRow(row));document.querySelectorAll('input,select,textarea').forEach(el=>{el.addEventListener('input',calcAll);el.addEventListener('change',calcAll)})}
+  function tests(){console.assert(typeof window.showPage==='function','showPage should exist');console.assert(document.querySelectorAll('.page').length===3,'should have 3 pages');console.assert(document.querySelectorAll('#activityBody tr').length===12,'activity should have 12 months');console.assert(document.getElementById('addChannelRowBtn'),'add channel row button should exist');console.assert(document.querySelector('.delete-channel-row'),'delete channel row button should exist');console.assert(document.getElementById('addMarginRowBtn'),'add margin row button should exist');console.assert(document.querySelector('.delete-margin-row'),'delete margin row button should exist');console.assert(money(1234)==='$1,234','money formatter works')}
+  function init(){buildChannels();buildActivities();buildMargins();buildTargets();load();bind();calcAll();tests()}
+  document.addEventListener('DOMContentLoaded',init);
+})();
+</script>
+</body>
+</html>
